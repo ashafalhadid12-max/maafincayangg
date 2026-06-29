@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Raisya ❤️</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+}
+
+.box{
+    background:white;
+    padding:25px;
+    border-radius:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    width:420px;
+    max-height:90vh;
+    overflow-y:auto;
+    z-index:10;
+}
+
+.nama{
+    color:#ff4d6d;
+    font-size:22px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.photo{
+    width:180px;
+    border-radius:20px;
+    border:5px solid white;
+    box-shadow:0 0 20px pink;
+    margin-bottom:20px;
+}
+
+h1{
+    color:#ff4d6d;
+}
+
+button{
+    padding:15px 30px;
+    margin:10px;
+    border:none;
+    border-radius:30px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+#yes{
+    background:#ff4d6d;
+    color:white;
+}
+
+#no{
+    background:#ccc;
+}
+
+.music{
+    background:#ff7b9c;
+    color:white;
+}
+
+#loveMessage{
+    display:none;
+    color:white;
+    font-size:40px;
+    font-weight:bold;
+    animation:zoom 1s infinite alternate;
+    position:absolute;
+    z-index:20;
+    text-shadow:0 0 20px #ff4d6d;
+}
+
+@keyframes zoom{
+    from{transform:scale(1);}
+    to{transform:scale(1.15);}
+}
+
+.heart{
+    position:absolute;
+    color:red;
+    font-size:30px;
+    animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-100px);
+        opacity:1;
+    }
+    to{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+}
+
+.firework{
+    position:absolute;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:white;
+    animation:boom 1s linear forwards;
+}
+
+@keyframes boom{
+    from{
+        transform:scale(1);
+        opacity:1;
+    }
+    to{
+        transform:scale(15);
+        opacity:0;
+    }
+}
+</style>
+</head>
+<body>
+
+<audio id="musik" loop>
+    <source src="lagu.mp4" type="video/mp4">
+</audio>
+
+<div class="box" id="card">
+
+    <img src="foto.jpeg" class="photo">
+
+    <div class="nama">
+      ❤️ RAISYA CAHYA <br>
+     KAMILA ❤️
+    </div>
+
+    <h1>🥺 Maafin Aku Ya Sayang 🥺</h1>
+
+    <p>
+        Aku tahu aku salah dan bikin kamu bete, terus sedih.<br><br>
+        Aku bener-bener minta maaf yaa cayangg.
+        Aku janji bakal belajar jadi lebih baik lagi dan Akuu cintaa bangett sama kamuu. ❤️
+    </p>
+
+    <button class="music"
+    onclick="document.getElementById('musik').play()">
+        🎵 Putar Lagu
+    </button>
+
+    <br>
+
+    <button id="yes">Maafin ❤️</button>
+    <button id="no">Engga 😝</button>
+
+</div>
+
+<div id="loveMessage">
+❤️ I LOVE YOU CAYANGGG ❤️
+<br>
+AKU SAYANG KAMU 🥰
+<br>
+TERIMA KASIH UDAH MAAFIN AKU 💕
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const card = document.getElementById("card");
+const message = document.getElementById("loveMessage");
+
+let jumlahKlik = 0;
+
+noBtn.addEventListener("click", () => {
+    jumlahKlik++;
+
+    if (jumlahKlik === 1) {
+        alert("Yakin nggak mau maafin? 🥺");
+    } else if (jumlahKlik === 2) {
+        alert("Pikir lagi dong 😭");
+    } else if (jumlahKlik === 3) {
+        alert("Aku sedih kalau nggak dimaafin 💔");
+    } else if (jumlahKlik === 4) {
+        alert("Pliss maafin yaa? 🥺");
+    } else if (jumlahKlik === 5) {
+        alert("Hehe, sekarang waktunya aku paksa pencet tombol Maafin ❤️");
+        noBtn.style.display = "none";
+        return;
+    }
+
+    noBtn.style.position = "absolute";
+    noBtn.style.left =
+      Math.random() * (window.innerWidth - 120) + "px";
+    noBtn.style.top =
+      Math.random() * (window.innerHeight - 60) + "px";
+});
+
+yesBtn.addEventListener("click", () => {
+    card.style.display = "none";
+    message.style.display = "block";
+
+    document.getElementById("musik").play();
+
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left =
+          Math.random() * window.innerWidth + "px";
+        heart.style.fontSize =
+          (20 + Math.random() * 40) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }, 200);
+
+    setInterval(() => {
+        const fire = document.createElement("div");
+        fire.classList.add("firework");
+        fire.style.left =
+          Math.random() * window.innerWidth + "px";
+        fire.style.top =
+          Math.random() * window.innerHeight + "px";
+        document.body.appendChild(fire);
+
+        setTimeout(() => {
+            fire.remove();
+        }, 1000);
+    }, 300);
+});
+</script>
+
+</body>
+</html>
